@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Zorin Fallout Green (Dark)
+Comment=High-contrast dark GTK theme with neon green accents (Fallout 3 inspiration)
+Type=Metatheme
+X-GNOME-Metatheme=true
+
+[Settings]
+GtkTheme=zorin-fallout-green
+

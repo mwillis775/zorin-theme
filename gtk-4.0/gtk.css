@@ -1,0 +1,160 @@
+/* Zorin Fallout Green - GTK4 stylesheet
+   High-contrast dark theme with neon-green accents inspired by Fallout 3.
+   This stylesheet targets common GTK4/libadwaita widgets; it's intentionally
+   minimal to reduce app breakage. Tweak colors below.
+*/
+
+:root {
+  --zorin-bg: #060906;
+  --zorin-surface: #07120b;
+  --zorin-panel: #08140c;
+  --zorin-fg: #dfffe6;
+  --zorin-muted: #8fbf9a;
+  --zorin-accent: #39FF14; /* neon green */
+  --zorin-accent-strong: #22A900; /* darker green */
+  --zorin-border: #0f2820;
+  --zorin-surface-2: #0b1410;
+  --zorin-hover: #0f3b0b;
+  --zorin-accent-soft: #173d0f;
+  --zorin-danger: #ff6b6b;
+}
+
+/* Explicit dark-mode variables for apps that query prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zorin-bg: #060906;
+    --zorin-surface: #07120b;
+    --zorin-panel: #08140c;
+    --zorin-fg: #dfffe6;
+    --zorin-accent: #39FF14;
+    --zorin-accent-strong: #22A900;
+    --zorin-border: #0f2820;
+    --zorin-surface-2: #0b1410;
+    --zorin-hover: #0f3b0b;
+    --zorin-accent-soft: #173d0f;
+    --zorin-danger: #ff6b6b;
+  }
+}
+
+/* Base */
+window, .window, .backdrop, .dialog, .popover {
+  background-color: var(--zorin-surface);
+  color: var(--zorin-fg);
+}
+
+/* Headerbar */
+headerbar, headerbar.default-decoration {
+  background-color: var(--zorin-panel);
+  border-bottom: 1px solid var(--zorin-border);
+  color: var(--zorin-fg);
+}
+headerbar.title { font-weight: 600; }
+
+/* Buttons */
+button, .button, .adw-button, button toolbutton {
+  background-color: var(--zorin-panel);
+  color: var(--zorin-fg);
+  border-radius: 8px;
+  border: 1px solid var(--zorin-border);
+  padding: 6px 10px;
+}
+button:hover, .button:hover, button:active, .button:active {
+  background-color: var(--zorin-hover);
+  border-color: var(--zorin-accent-strong);
+}
+button:checked, .button.checked {
+  background-color: var(--zorin-accent-soft);
+  border-color: var(--zorin-accent-strong);
+}
+
+/* Suggested (accent) actions */
+button.suggested-action, .suggested-action, .adw-button.suggested-action {
+  background-color: var(--zorin-accent-soft);
+  color: var(--zorin-fg);
+  border: 1px solid var(--zorin-accent-strong);
+}
+button.suggested-action:hover { background-color: var(--zorin-accent-strong); }
+
+/* Destructive actions */
+button.destructive-action, .destructive-action {
+  background-color: var(--zorin-panel);
+  color: var(--zorin-danger);
+  border: 1px solid #3d1515;
+}
+
+/* Inputs */
+entry, .textview, .searchentry, spinbutton, textarea {
+  background-color: var(--zorin-panel);
+  color: var(--zorin-fg);
+  border: 1px solid var(--zorin-border);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+entry:selected, .textview:selected, .selection {
+  background-color: rgba(57,255,20,0.12);
+  color: var(--zorin-fg);
+}
+
+/* Focus ring for accessibility */
+:focus {
+  outline: 2px solid rgba(57,255,20,0.28);
+  outline-offset: 2px;
+}
+
+/* Switches, checkboxes, radios */
+.switch, .toggle { background-color: var(--zorin-panel); border-radius: 12px; }
+.switch > .thumb, .toggle > .thumb { background-color: var(--zorin-fg); }
+.switch:checked > .thumb, .toggle:checked > .thumb { background-color: var(--zorin-accent); }
+.check, .radio { color: var(--zorin-fg); }
+.check:checked, .radio:checked { background-color: var(--zorin-accent); color: black; }
+
+/* Lists */
+.listbox row, .listbox .row, .treeview row, .treeview .row, .listitem, .list-item {
+  background-color: var(--zorin-surface);
+  color: var(--zorin-fg);
+}
+.listbox row:selected, .listbox .row:selected, .treeview row:selected, .listitem:selected, .list-item:selected {
+  background-color: var(--zorin-accent-strong);
+  color: var(--zorin-fg);
+}
+
+/* Menus / Popovers */
+.menu, .popover { background-color: var(--zorin-panel); color: var(--zorin-fg); border: 1px solid var(--zorin-border); }
+.menuitem:hover, .popover .menuitem:hover { background-color: var(--zorin-hover); }
+
+/* Tooltips */
+.tooltip { background-color: #09140b; color: var(--zorin-fg); border: 1px solid var(--zorin-border); border-radius: 6px; }
+
+/* Progress / Scales */
+.progress, .scale { background-color: var(--zorin-surface-2); border-radius: 6px; }
+.progress > trough, .scale > trough { background-color: var(--zorin-surface-2); }
+.progress > trough > progress, .scale > trough > progress { background-color: var(--zorin-accent); }
+
+/* Scrollbars */
+scrollbar, .scrollbar, scrollbar slider { background-color: var(--zorin-surface); }
+scrollbar slider { background-color: var(--zorin-surface-2); border-radius: 6px; }
+scrollbar slider:hover { background-color: var(--zorin-hover); }
+
+/* Separators */
+.separator, .separator.horizontal, .separator.vertical { background-color: var(--zorin-border); }
+
+/* Title glow */
+headerbar label.title, .window .title, .title { text-shadow: 0 1px 8px rgba(57,255,20,0.06); }
+
+/* Accent icons */
+.icon.accent, .symbolic.accent { color: var(--zorin-accent); }
+
+/* Libadwaita helpers */
+.adw-button, .adw-action-row, .adw-preferences-row { border-radius: 8px; }
+
+/* High-contrast preference */
+@media (prefers-contrast: more) {
+  :root { color: white; }
+  headerbar, .dialog { background-color: #000; }
+  button, entry { border: 1px solid var(--zorin-accent-strong); }
+}
+
+/* Caret color */
+* { caret-color: var(--zorin-accent); }
+
+/* End */

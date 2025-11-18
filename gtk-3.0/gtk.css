@@ -1,0 +1,23 @@
+
+/* Zorin Fallout Green - GTK3 fallback stylesheet
+   This is intentionally small: GTK3 theme engines vary and many
+   apps ship their own styling. Use this as a fallback for basic
+   widget coloring.
+*/
+
+/* Direct color values for GTK3 compatibility */
+window, .window {
+  background-color: #060906;
+  color: #dfffe6;
+}
+
+button, entry, textview {
+  background-color: #08140c;
+  color: #dfffe6;
+  border: 1px solid #0f2820;
+  border-radius: 6px;
+  padding: 5px;
+}
+
+button:hover { background-color: #0f3b0b; }
+
